@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme {
+  --color-on-primary-fixed-variant: #433b8d;
+  --color-on-secondary-fixed-variant: #524251;
+  --color-surface-container: #f0ecfb;
+  --color-outline-variant: #c8c4d3;
+  --color-background: #fcf8ff;
+  --color-tertiary-fixed-dim: #bdc8d4;
+  --color-inverse-surface: #302f3a;
+  --color-inverse-primary: #c6bfff;
+  --color-primary-fixed-dim: #c6bfff;
+  --color-surface-container-low: #f6f2ff;
+  --color-on-tertiary-fixed-variant: #3d4852;
+  --color-on-tertiary-container: #29343e;
+  --color-surface-container-high: #eae6f5;
+  --color-surface-container-highest: #e4e0ef;
+  --color-on-tertiary: #ffffff;
+  --color-secondary-container: #f0d9ec;
+  --color-surface-tint: #5b53a7;
+  --color-tertiary: #55606a;
+  --color-surface-bright: #fcf8ff;
+  --color-on-background: #1b1a25;
+  --color-primary-fixed: #e4dfff;
+  --color-surface-dim: #dcd8e7;
+  --color-on-surface: #1b1a25;
+  --color-outline: #787582;
+  --color-secondary-fixed: #f3dcef;
+  --color-on-primary-fixed: #160461;
+  --color-on-error-container: #93000a;
+  --color-on-tertiary-fixed: #121d26;
+  --color-tertiary-container: #919ca8;
+  --color-secondary-fixed-dim: #d6c0d3;
+  --color-on-secondary-container: #6f5d6d;
+  --color-tertiary-fixed: #d9e4f1;
+  --color-primary-container: #9890e8;
+  --color-secondary: #6a5969;
+  --color-surface: #fcf8ff;
+  --color-on-secondary-fixed: #241724;
+  --color-on-error: #ffffff;
+  --color-on-surface-variant: #474551;
+  --color-inverse-on-surface: #f3effe;
+  --color-error: #ba1a1a;
+  --color-on-primary-container: #2e2477;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-variant: #e4e0ef;
+  --color-on-secondary: #ffffff;
+  --color-primary: #5b53a7;
+  --color-on-primary: #ffffff;
+  --color-error-container: #ffdad6;
+
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  --shadow-ambient: 0 4px 24px -4px rgba(152, 144, 232, 0.08);
+  --shadow-ambient-lg: 0 12px 32px -8px rgba(152, 144, 232, 0.12);
+}
+
+/* Custom Spacing & Padding Utilities */
+@utility px-gutter { padding-left: 16px; padding-right: 16px; }
+@utility py-gutter { padding-top: 16px; padding-bottom: 16px; }
+@utility p-gutter { padding: 16px; }
+
+@utility px-container-margin { padding-left: 24px; padding-right: 24px; }
+@utility py-container-margin { padding-top: 24px; padding-bottom: 24px; }
+@utility p-container-margin { padding: 24px; }
+
+@utility pt-safe-top { padding-top: env(safe-area-inset-top, 20px); }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom, 20px); }
+
+/* Padding variants */
+@utility p-xs { padding: 4px; }
+@utility px-xs { padding-left: 4px; padding-right: 4px; }
+@utility py-xs { padding-top: 4px; padding-bottom: 4px; }
+
+@utility p-sm { padding: 8px; }
+@utility px-sm { padding-left: 8px; padding-right: 8px; }
+@utility py-sm { padding-top: 8px; padding-bottom: 8px; }
+
+@utility p-md { padding: 16px; }
+@utility px-md { padding-left: 16px; padding-right: 16px; }
+@utility py-md { padding-top: 16px; padding-bottom: 16px; }
+
+@utility p-lg { padding: 24px; }
+@utility px-lg { padding-left: 24px; padding-right: 24px; }
+@utility py-lg { padding-top: 24px; padding-bottom: 24px; }
+
+@utility p-xl { padding: 32px; }
+@utility px-xl { padding-left: 32px; padding-right: 32px; }
+@utility py-xl { padding-top: 32px; padding-bottom: 32px; }
+
+/* Margin variants */
+@utility m-xs { margin: 4px; }
+@utility mx-xs { margin-left: 4px; margin-right: 4px; }
+@utility my-xs { margin-top: 4px; margin-bottom: 4px; }
+@utility mt-xs { margin-top: 4px; }
+@utility mb-xs { margin-bottom: 4px; }
+
+@utility m-sm { margin: 8px; }
+@utility mx-sm { margin-left: 8px; margin-right: 8px; }
+@utility my-sm { margin-top: 8px; margin-bottom: 8px; }
+@utility mt-sm { margin-top: 8px; }
+@utility mb-sm { margin-bottom: 8px; }
+
+@utility m-md { margin: 16px; }
+@utility mx-md { margin-left: 16px; margin-right: 16px; }
+@utility my-md { margin-top: 16px; margin-bottom: 16px; }
+@utility mt-md { margin-top: 16px; }
+@utility mb-md { margin-bottom: 16px; }
+
+@utility m-lg { margin: 24px; }
+@utility mx-lg { margin-left: 24px; margin-right: 24px; }
+@utility my-lg { margin-top: 24px; margin-bottom: 24px; }
+@utility mt-lg { margin-top: 24px; }
+@utility mb-lg { margin-bottom: 24px; }
+
+@utility m-xl { margin: 32px; }
+@utility mx-xl { margin-left: 32px; margin-right: 32px; }
+@utility my-xl { margin-top: 32px; margin-bottom: 32px; }
+@utility mt-xl { margin-top: 32px; }
+@utility mb-xl { margin-bottom: 32px; }
+@utility mb-2xl { margin-bottom: 48px; }
+@utility mt-2xl { margin-top: 48px; }
+
+/* Gap variants */
+@utility gap-xs { gap: 4px; }
+@utility gap-sm { gap: 8px; }
+@utility gap-md { gap: 16px; }
+@utility gap-lg { gap: 24px; }
+@utility gap-xl { gap: 32px; }
+
+/* Space-y custom rules */
+.space-y-xs > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 4px;
+}
+.space-y-sm > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 8px;
+}
+.space-y-md > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 16px;
+}
+.space-y-lg > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 24px;
+}
+.space-y-xl > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 32px;
+}
+
+/* Typography tokens */
+@utility font-label-md { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-label-md { font-size: 14px; line-height: 20px; letter-spacing: 0.01em; font-weight: 500; }
+@utility font-display-lg { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-display-lg { font-size: 48px; line-height: 60px; letter-spacing: -0.02em; font-weight: 700; }
+@utility font-display-lg-mobile { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-display-lg-mobile { font-size: 32px; line-height: 40px; letter-spacing: -0.01em; font-weight: 700; }
+@utility font-body-sm { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-body-sm { font-size: 14px; line-height: 20px; font-weight: 400; }
+@utility font-body-md { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-body-md { font-size: 16px; line-height: 24px; font-weight: 400; }
+@utility font-body-lg { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-body-lg { font-size: 18px; line-height: 28px; font-weight: 400; }
+@utility font-headline-sm { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-headline-sm { font-size: 18px; line-height: 26px; font-weight: 600; }
+@utility font-headline-md { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-headline-md { font-size: 24px; line-height: 32px; font-weight: 600; }
+@utility text-headline-md-mobile { font-size: 20px; line-height: 28px; font-weight: 600; }
+@utility font-headline-lg-mobile { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-headline-lg-mobile { font-size: 24px; line-height: 32px; font-weight: 600; }
+@utility font-headline-lg { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-headline-lg { font-size: 32px; line-height: 42px; font-weight: 600; }
+@utility font-stat-number { font-family: "Be Vietnam Pro", sans-serif; }
+@utility text-stat-number { font-size: 40px; line-height: 48px; letter-spacing: -0.03em; font-weight: 700; }
+
+html, body {
+  background-color: var(--color-background);
+  color: var(--color-on-background);
+  font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Ensure all text elements render horizontally and wrap naturally across words */
+p, h1, h2, h3, h4, h5, h6, span, button, a, label, li, input, textarea, blockquote, div {
+  writing-mode: horizontal-tb !important;
+  text-orientation: mixed !important;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+/* Ensure headings and paragraphs stretch horizontally by default instead of collapsing */
+h1, h2, h3, h4, h5, h6 {
+  width: 100%;
+  max-width: 100%;
+}
+
+.font-lexend {
+  font-family: 'Lexend', sans-serif !important;
+}
+
+.font-atkinson {
+  font-family: 'Atkinson Hyperlegible', sans-serif !important;
+}
+
+.font-dyslexic {
+  font-family: 'Lexend', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+::-webkit-scrollbar { display: none; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+
+.blob-animation {
+  animation: morph 8s ease-in-out infinite;
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  transition: all 1s ease-in-out;
+}
+@keyframes morph {
+  0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+  100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+}
+
+.chip-transition { transition: all 0.2s ease-in-out; }
+.option-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.option-card.selected {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: transparent;
+  transform: scale(1.02);
+  box-shadow: 0 4px 20px -4px rgba(152, 144, 232, 0.3);
+}
+.option-card.selected .option-text {
+  color: var(--color-on-primary-container);
+  font-weight: 600;
+}
+.option-card.selected .material-symbols-outlined {
+  color: var(--color-on-primary-container);
+  font-variation-settings: 'FILL' 1;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(91, 83, 167, 0.2);
+  cursor: pointer;
+  margin-top: -12px;
+  border: 2px solid var(--color-primary-container);
+  transition: transform 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+input[type=range]::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 8px;
+  cursor: pointer;
+  background: var(--color-surface-variant);
+  border-radius: 8px;
+}
+.slider-wrapper { position: relative; width: 100%; }
+.slider-fill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 8px;
+  background: linear-gradient(90deg, var(--color-primary-container) 0%, var(--color-primary) 100%);
+  border-radius: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.flow-line::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 40px;
+  bottom: -20px;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-primary-container) 0%, rgba(152,144,232,0) 100%);
+  z-index: 0;
+}
+.flow-item:last-child .flow-line::before { display: none; }
+
+/* River Wave & Organic Styles from Design Specifications */
+@keyframes wave-motion {
+  0% { background-position-x: 0; }
+  100% { background-position-x: 40px; }
+}
+.river-wave-effect {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10'%3E%3Cpath d='M0 5 Q10 0 20 5 T40 5 V10 H0 Z' fill='white' fill-opacity='0.2'/%3E%3C/svg%3E");
+  background-size: 40px 100%;
+  animation: wave-motion 3s linear infinite;
+}
+
+.organic-shape-1 {
+  border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+}
+.organic-shape-2 {
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ambient-shadow {
+  box-shadow: 0 4px 24px rgba(152, 144, 232, 0.08);
+}
+
+.correct-glow {
+  box-shadow: 0 0 40px rgba(152, 144, 232, 0.15);
+}
+
+.pop-animation {
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes popIn {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.star-spin {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 1; }
+}
+.animate-subtle-pulse {
+  animation: subtle-pulse 3s infinite ease-in-out;
+}
+

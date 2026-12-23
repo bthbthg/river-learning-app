@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Unique user ID matching Auth UID" },
+        "email": { "type": "string", "description": "User email address" },
+        "displayName": { "type": "string", "description": "User display name" },
+        "ageRange": { "type": "string", "description": "User age range" },
+        "subjects": { "type": "array", "items": { "type": "string" }, "description": "Subjects of interest" },
+        "learningStyles": { "type": "array", "items": { "type": "string" }, "description": "Preferred learning styles" },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether onboarding is complete" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of profile creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Timestamp of last update" }
+      },
+      "required": ["uid", "email"]
+    },
+    "CheckIn": {
+      "title": "CheckIn",
+      "description": "Daily student energy and readiness check-ins",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User UID who checked in" },
+        "energyLevel": { "type": "string", "description": "low, med, or high" },
+        "availableMinutes": { "type": "number", "description": "Available study minutes" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of check-in" }
+      },
+      "required": ["userId"]
+    },
+    "Material": {
+      "title": "Material",
+      "description": "User transformed study materials",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User UID" },
+        "title": { "type": "string", "description": "Material title" },
+        "subject": { "type": "string", "description": "Material subject" },
+        "sourceText": { "type": "string", "description": "Original source text" },
+        "transformType": { "type": "string", "description": "Transformation type" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Created timestamp" }
+      },
+      "required": ["userId", "title"]
+    },
+    "LearningSession": {
+      "title": "LearningSession",
+      "description": "Completed learning and transformation sessions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User UID" },
+        "lessonId": { "type": "string", "description": "Optional lesson ID" },
+        "materialTitle": { "type": "string", "description": "Material title" },
+        "subject": { "type": "string", "description": "Subject name" },
+        "transformType": { "type": "string", "description": "Transformation type" },
+        "durationMinutes": { "type": "number", "description": "Duration in minutes" },
+        "completedAt": { "type": "string", "format": "date-time", "description": "Completion timestamp" },
+        "feedback": { "type": "string", "description": "User feedback" }
+      },
+      "required": ["userId"]
+    },
+    "RewardEvent": {
+      "title": "RewardEvent",
+      "description": "Diamond and streak rewards earned by user",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "User UID" },
+        "amount": { "type": "number", "description": "Number of diamonds rewarded" },
+        "type": { "type": "string", "description": "Reward reason type" },
+        "lessonId": { "type": "string", "description": "Associated lesson" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Timestamp of reward" }
+      },
+      "required": ["userId", "amount"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User document store"
+    },
+    "/checkIns/{checkInId}": {
+      "schema": "CheckIn",
+      "description": "User check-ins"
+    },
+    "/materials/{materialId}": {
+      "schema": "Material",
+      "description": "Transformed study materials"
+    },
+    "/learningSessions/{sessionId}": {
+      "schema": "LearningSession",
+      "description": "User learning sessions"
+    },
+    "/rewardEvents/{eventId}": {
+      "schema": "RewardEvent",
+      "description": "User rewards"
+    }
+  }
+}

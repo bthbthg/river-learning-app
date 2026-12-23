@@ -1,0 +1,6 @@
+{
+  "name": "RIVER",
+  "description": "Học theo cách của bạn - Adaptive learning companion for students",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
